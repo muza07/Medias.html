@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Elegant 3D Cube Social Icons with Fire Effect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: url('water-sea-ocean-travel.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    .rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .drop {
+      position: absolute;
+      bottom: 100%;
+      width: 2px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      animation: rain 0.5s linear infinite;
+    }
+
+    @keyframes rain {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    .icon-container {
+      display: flex;
+      gap: 40px;
+      z-index: 10;
+    }
+
+    .cube {
+      width: 100px;
+      height: 100px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .cube-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s ease-in-out;
+    }
+
+    .cube:hover .cube-inner {
+      transform: rotateY(180deg) rotateX(360deg);
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.5s;
+    }
+
+    .cube-face i {
+      font-size: 40px;
+      color: #333;
+      transition: transform 0.5s, color 0.5s;
+    }
+
+    .cube-face.back {
+      transform: rotateY(180deg);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .cube:hover .cube-face.front {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    }
+
+    .cube:hover .cube-face.front i {
+      color: #fff;
+      transform: scale(1.3);
+    }
+
+    .cube a {
+      text-decoration: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+   
+
+    @keyframes fadeOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rain"></div>
+
+  <div class="icon-container">
+    <div class="cube" onclick="handleClick('https://plus.google.com')">
+      <div class="cube-inner">
+        <div class="cube-face front"><i class="fab fa-google-plus-g"></i></div>
+        <div class="cube-face back"><i class="fab fa-google-plus-g"></i></div>
+      </div>
+    </div>
+
+    <div class="cube" onclick="handleClick('https://instagram.com')">
+      <div class="cube-inner">
+        <div class="cube-face front"><i class="fab fa-instagram"></i></div>
+        <div class="cube-face back"><i class="fab fa-instagram"></i></div>
+      </div>
+    </div>
+
+    <div class="cube" onclick="handleClick('https://facebook.com')">
+      <div class="cube-inner">
+        <div class="cube-face front"><i class="fab fa-facebook-f"></i></div>
+        <div class="cube-face back"><i class="fab fa-facebook-f"></i></div>
+      </div>
+    </div>
+
+    <div class="cube" onclick="handleClick('https://twitter.com')">
+      <div class="cube-inner">
+        <div class="cube-face front"><i class="fab fa-twitter"></i></div>
+        <div class="cube-face back"><i class="fab fa-twitter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    for (let i = 0; i < 150; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'drop';
+      drop.style.left = `${Math.random() * 100}%`;
+      drop.style.animationDelay = `${Math.random()}s`;
+      drop.style.animationDuration = `${0.5 + Math.random()}s`;
+      document.querySelector('.rain').appendChild(drop);
+    }
+
+    function playSound() {
+      const sound = document.getElementById('hoverSound');
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function handleClick(url) {
+      playSound();
+      showFire();
+      setTimeout(() => {
+        window.open(url, '_blank');
+      }, 1000); 
+    }
+
+    function showFire() {
+      const fire = document.createElement('div');
+      fire.className = 'fire';
+      document.body.appendChild(fire);
+      setTimeout(() => {
+        fire.remove();
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
